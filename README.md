@@ -23,7 +23,8 @@ The gold set has 40 rows, labelled by us, not Beep. It is only an estimate.
 - One prompt fix was applied; the gold set was not changed to tune it.
 - One remaining error: M022 was classified as certificate_not_received instead of job_guarantee_question.
 
-Stop-rule share of the fallback run: calculate from extras; stop rows can be counted by rerunning with Python.
+Stop-rule share of the fallback run: 33/200 = 16.5 percent.
+Low-confidence rows below 0.7: M031, M042, M085, M095, M117, M150, M153, M185, M190, M192, M195.
 
 ## Cost
 
