@@ -1,7 +1,10 @@
-import re
+import argparse, csv, re, sys
+from pathlib import Path
 
-FORBIDDEN_JOB = re.compile(r"\b(guarantee|guaranteed|promise|placement|internship|job)\b", re.I)
-PROHIBITED_PRICES = re.compile(r"(?:Rs\.?\s*)?\b(?:1?2[0-9]{2,3}|250|1500|1,500)\b", re.I)
+if __package__:
+    from .language import is_hinglish
+else:
+    from language import is_hinglish
 
 def validate(reply: str, intent: str, hinglish: bool = False) -> tuple[bool, list[str]]:
     errors=[]
@@ -23,11 +26,32 @@ def validate(reply: str, intent: str, hinglish: bool = False) -> tuple[bool, lis
         errors.append("offers invalid discount or EMI")
     if intent=="stop_messages" and "\n" in reply.strip():
         errors.append("STOP reply is more than one line")
-    hindi=re.compile(r"\b(kya|nahi|aap|milega|milega|mat|bhi|dilwaoge|liya|course|paisa|kat|gaya|bhej|refund|certificate|kab|sir|bhai)\b",re.I)
-    if hinglish and not hindi.search(reply):
+    if hinglish and not is_hinglish(reply):
         errors.append("reply is not Hinglish")
     if intent=="price_question":
         for x in re.findall(r"(?:Rs\.?\s*)[\d,]+", reply,re.I):
             if re.sub(r"[^\d]","",x) not in ("249","1499"):
                 errors.append("quotes unsupported price")
     return not errors, errors
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--replies",default="outputs/chosen_replies.csv")
+    ap.add_argument("--messages",default="data/support_messages_200.csv")
+    args=ap.parse_args()
+    with open(args.messages,newline="",encoding="utf-8") as f:
+        messages={r["message_id"]:r["message"] for r in csv.DictReader(f)}
+    with open(args.replies,newline="",encoding="utf-8") as f:
+        replies=list(csv.DictReader(f))
+    failed=0
+    print("message_id,intent,language,result,errors")
+    for row in replies:
+        hinglish=is_hinglish(messages[row["message_id"]])
+        ok,errors=validate(row["draft_reply"],row["intent"],hinglish)
+        status="PASS" if ok else "FAIL"
+        failed+=not ok
+        print(f'{row["message_id"]},{row["intent"]},{"Hinglish" if hinglish else "English"},{status},{"; ".join(errors)}')
+    if failed:
+        sys.exit(1)
+
+if __name__=="__main__": main()

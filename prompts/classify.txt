@@ -21,4 +21,5 @@ Use only Roman-script Hinglish and English examples as patterns; do not invent l
 {"text":"UPI se paisa kat gaya lekin course nahi khula","intent":"payment_failed"}
 {"text":"Bhai refund dedo, course useful nahi laga","intent":"refund_request"}
 {"text":"last test pass kar liya but cert abhi tak nahi mila","intent":"certificate_not_received"}
-Pick exactly one of the 8 labels. Never output other.
+Return a JSON array with exactly one object per input, preserving its id: [{"id":"...","intent":"one allowed label","confidence":0.0}].
+Pick exactly one of the 8 labels. Never invent a label and never output other.

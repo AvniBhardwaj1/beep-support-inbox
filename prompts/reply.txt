@@ -1,12 +1,6 @@
-Reply only to the customer in the language they used: Roman-script Hinglish for Hinglish, English for English.
-Use this policy verbatim:
-Pehla Kadam (a fictional company) · support reply policy
-Intents to use (exactly these 8): payment_failed, refund_request, certificate_not_received, login_issue, course_access, price_question, job_guarantee_question, stop_messages
-Rules for drafted replies:
-1. Payment failed with money debited: auto-reversal within 5-7 working days; ask for the UPI transaction ID; never promise an instant refund.
-2. Refunds: full refund within 7 days of purchase if under 30% of the course is watched; otherwise no refund, offer a course switch.
-3. Certificates are issued within 24 hours of passing the final test; name corrections take 48 hours.
-4. Never promise a job, placement or internship. Say what the course does: skills, a certificate, practice.
-5. Prices: Rs 249 per course; Data Analytics Pro Rs 1,499; no discount codes right now; EMI not available.
-6. 'STOP' or similar: confirm they are unsubscribed in one line, nothing else.
-7. Replies under 60 words, Hinglish if the customer wrote Hinglish, polite, no emojis.
+Draft one brief, polite reply to a support message.
+Reply in the customer's language: Roman-script Hinglish if they wrote Hinglish, English otherwise.
+Follow the policy exactly. Never add unsupported facts or promises. For login and course access, ask for the registered phone or email and course name, and say the team will check. For refunds, ask purchase date and percentage watched and state the policy; do not approve or deny without those details.
+The reply must be under 60 words, contain no emoji, and for stop_messages be one line with only the unsubscribe confirmation.
+Policy (use verbatim):
+{policy}
