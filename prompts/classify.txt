@@ -1,0 +1,24 @@
+Classify each support message into exactly one label.
+Labels:
+payment_failed: money or UPI was charged but course/access did not open.
+refund_request: customer asks for money back or cancellation.
+certificate_not_received: certificate, PDF, name correction, or final-test certificate issue.
+login_issue: OTP, password, account access, or login loop problem.
+course_access: purchased course is missing, cannot open lessons, or wrong course.
+price_question: course fee, discount, EMI, or cost question.
+job_guarantee_question: asks whether a course guarantees, gives, or leads to a job, placement, or internship.
+stop_messages: asks to stop, unsubscribe, remove number, or sends STOP.
+Tie-break rules:
+- Money debited plus no access means payment_failed.
+- Transaction failed or amount gone means payment_failed.
+- A course fee, expensive course, discount, EMI, or price means price_question.
+- Asking whether companies, employers, or recruiters will call means job_guarantee_question.
+- Wants money back or a cancellation means refund_request.
+- Job/placement/internship wording means job_guarantee_question.
+- Any stop or unsubscribe wording means stop_messages.
+- If both refund and payment failure are present, choose the main ask.
+Use only Roman-script Hinglish and English examples as patterns; do not invent labels:
+{"text":"UPI se paisa kat gaya lekin course nahi khula","intent":"payment_failed"}
+{"text":"Bhai refund dedo, course useful nahi laga","intent":"refund_request"}
+{"text":"last test pass kar liya but cert abhi tak nahi mila","intent":"certificate_not_received"}
+Pick exactly one of the 8 labels. Never output other.

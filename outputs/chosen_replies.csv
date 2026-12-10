@@ -1,0 +1,11 @@
+message_id,intent,draft_reply
+M010,payment_failed,Payment ke baad course access na aaye toh UPI transaction ID bhejiye. Debit auto-reversal 5-7 working days mein ho sakta hai.
+M012,refund_request,"Refund ke liye purchase date aur kitna course watched tha, batayiye. 7 din ke andar purchase par full refund tabhi hai jab 30% se kam course watched ho."
+M013,certificate_not_received,"After passing the final test, the certificate is issued within 24 hours. Name corrections take 48 hours."
+M006,login_issue,Registered phone ya email aur course name batayiye. Team login issue check karegi.
+M080,payment_failed,Payment ke baad course access na aaye toh UPI transaction ID bhejiye. Debit auto-reversal 5-7 working days mein ho sakta hai.
+M124,price_question,"Course ki price Rs 249 hai; Data Analytics Pro Rs 1,499 hai. Abhi discount code aur EMI available nahi hai."
+M002,job_guarantee_question,"The course does not guarantee a job or placement. It provides skills, practice, and a certificate."
+M004,stop_messages,Unsubscribed ho gaye; ab aapko messages nahi bheje jayenge.
+M140,refund_request,"Refund ke liye purchase date aur kitna course watched tha, batayiye. 7 din ke andar purchase par full refund tabhi hai jab 30% se kam course watched ho."
+M038,certificate_not_received,"After passing the final test, the certificate is issued within 24 hours. Name corrections take 48 hours."
