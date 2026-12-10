@@ -134,12 +134,19 @@ def classify_rows(rows, offline=False):
             out.append({"id":r["message_id"],"intent":intent,"confidence":confidence})
         return out
 
+    results=[
+        {"id":r["message_id"],"intent":"stop_messages","confidence":1.0}
+        for r in rows if stop_rule(r["message"])
+    ]
+    model_rows=[r for r in rows if not stop_rule(r["message"])]
+    if not model_rows:
+        return results
+
     client=_client()
     prompt=Path("prompts/classify.txt").read_text(encoding="utf-8")
-    results=[]
     try:
-        for start in range(0,len(rows),23):
-            batch=rows[start:start+23]
+        for start in range(0,len(model_rows),23):
+            batch=model_rows[start:start+23]
             batch_no=start//23+1
             valid,failed=_try_batch(client,batch,prompt,f"classify_batch_{batch_no}.json","classify_batch")
             results.extend(valid)

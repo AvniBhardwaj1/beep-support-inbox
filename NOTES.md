@@ -1,5 +1,10 @@
-I got the data first, but there was no API key.
-The first gold run missed transaction failures and a course-price phrase.
-I fixed the prompt tie-break rules once and rerun the gold set.
-I threw away the idea of a real model cost claim.
-I could not verify Beep's labels or Google Sheet access.
+**About the project & what was needed:** I tag 200 WhatsApp messages as one of eight intents. I draft ten replies covering all intents, each under 60 words and without emojis. I also need a cost per 1,000 messages and a runnable repo.
+**What I thought:** With a key, I use a small keyword rule for clear STOP, unsubscribe, and “mat bhejo” requests, then send other messages to Gemini because similar payment, refund, login, and access requests are easy to confuse. Offline fallback uses local rules for every message.
+I send messages in batches of 23. I require JSON, validate IDs and labels, retry invalid items, and use a local guess if a single retry still fails.
+`prompts/reply.txt` contains a policy placeholder. `src/draft_replies.py` fills it with `reply_policy.txt` verbatim, then asks for purchase date or account details when policy facts are missing instead of guessing.
+**How it works:** `data/` holds the messages, reply policy, and our 40-row gold labels. `prompts/` holds the exact classifier and reply instructions.
+`src/classify.py` handles STOP, batches, JSON validation, fallback labels, outputs, and token logs. `src/evaluate.py` compares fallback labels to our gold. `src/draft_replies.py` chooses ten messages and drafts replies. `src/check_reply.py` checks reply rules. `src/language.py` guesses Hinglish from Roman-script markers.
+`scripts/cost.py` totals usage counts at the listed paid-tier prices. `tests/` checks classification validation, STOP handling, replies, and language.
+**What I fixed:** I switched Anthropic to `google-genai` and `gemini-3.8-flash`, and added `python-dotenv` for `.env`. I added a real course-access reply after finding it missing from the ten drafts. `outputs/run_log.json` is empty, so this run used local fallback labels and has no live token counts.
+**Commands:** Run `python3 -m venv .venv`; `source .venv/bin/activate`; `pip install -r requirements.txt`; `python -c 'from getpass import getpass; from pathlib import Path; Path(".env").write_text("GEMINI_API_KEY=" + getpass("Gemini API key: ") + "\n")'`; then `python src/classify.py`, `python src/evaluate.py`, `python src/draft_replies.py`, `python src/check_reply.py`, `python scripts/cost.py`, `python src/classify.py --text "payment kat gaya par course nahi mila"`, and `pytest -q`.
+**Live-call cheat sheet:** Add a label in `LABELS` and the prompt definitions for a ninth intent. Edit `stop_rule()` for clear STOP phrases. Edit tie-breaks in `prompts/classify.txt`. Change the 60-word check in `src/check_reply.py`.
